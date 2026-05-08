@@ -1,86 +1,73 @@
-// 1. Explain props, state, useState, and useEffect
-// Props
-
-// Props are used to pass data from one component to another component.
-
+// 1. Props
+// Props are used to pass data from a parent component to a child component.
 // Example
- function Welcome(props) {
-  return <h1>Hello, {props.name}</h1>;
+function Student(props) {
+  return <h1>Student Name: {props.name}</h1>;
 }
 
 function App() {
-  return <Welcome name="Rohit" />;
+  return <Student name="Aman" />;
 }
 
 export default App;
 
 // 2. State
-
 // State is used to store and manage data inside a component.
-
 // Example
 import React, { Component } from "react";
 
-class Counter extends Component {
+class Message extends Component {
   state = {
-    count: 0
+    text: "Welcome to React"
   };
 
   render() {
     return (
       <div>
-        <h2>Count: {this.state.count}</h2>
+        <h2>{this.state.text}</h2>
       </div>
     );
   }
 }
 
-export default Counter;
+export default Message;
 
 // 3. useState
-
 // useState is a React Hook used in functional components to manage state.
-
 // Example
-
 import React, { useState } from "react";
 
-function Counter() {
-  const [count, setCount] = useState(0);
+function Color() {
+  const [color, setColor] = useState("Red");
 
   return (
     <div>
-      <h2>Count: {count}</h2>
+      <h2>Color: {color}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
+      <button onClick={() => setColor("Blue")}>
+        Change Color
       </button>
     </div>
   );
 }
 
-export default Counter;
-
-
+export default Color;
 
 // 4. useEffect
-
-// useEffect is used to perform side effects like API calls, timers, or updating the page title.
-
+// useEffect is used to perform side effects like API calls, timers, or updating the document title.
 // Example
+
 import React, { useEffect } from "react";
 
-function App() {
+function Demo() {
 
   useEffect(() => {
-    console.log("Component Mounted");
+    document.title = "React App";
   }, []);
 
   return (
-    <h1>useEffect Example</h1>
+    <h1>useEffect Hook Example</h1>
   );
 }
 
-export default App;
-
-
+export default Demo;
